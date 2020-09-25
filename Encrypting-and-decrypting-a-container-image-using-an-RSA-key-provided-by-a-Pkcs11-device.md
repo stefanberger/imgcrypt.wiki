@@ -67,7 +67,13 @@ Object 0:
 
 ## Creating the Pkcs11 key file
 
-The above output shows the Pkcs11 URI of the public and private key we just generated. We now create a key file `imagekey.yaml` that can serve as the public and private key. We append the following to the Pkcs11 URI:
+The above output shows the Pkcs11 URI of the public and private key we just generated. We now create a key file `imagekey.yaml` that can serve as the public and private key. The important components of the URI are as follows:
+
+* `token`: This is the name (label) of the token
+* `id`: This is the ID of the object; either this or `object` need to be given and both are necessary if either one does not uniquely identify the RSA key
+* `object`: This is the name (label) of the RSA key
+
+We append the following to the Pkcs11 URI:
 
 * `module-name=softhsm2`: This is the pkcs11 module used by softhsm2. The actual file on Fedora for example is `/usr/lib64/pkcs11/libsofthsm2.so`. The module-name describes a file that may have a prefix, in this case `lib`, and a suffix, which in this case is `.so`.
 * `pin-value=my-pin`: This is the PIN (password) for using the private key. The PIN may not be necessary for using the public key, but for being able to use the key file for public _and_ private key operations we simply add the pin-value to it.
