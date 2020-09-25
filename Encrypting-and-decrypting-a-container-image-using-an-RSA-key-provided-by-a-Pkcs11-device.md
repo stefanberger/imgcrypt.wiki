@@ -73,6 +73,8 @@ The above output shows the Pkcs11 URI of the public and private key we just gene
 * `id`: This is the ID of the object; either this or `object` need to be given and both are necessary if either one does not uniquely identify the RSA key
 * `object`: This is the name (label) of the RSA key
 
+You may construct the Pkcs11 URI only from these components but you will likely have to PCT-encode the id.
+
 We append the following to the Pkcs11 URI:
 
 * `module-name=softhsm2`: This is the pkcs11 module used by softhsm2. The actual file on Fedora for example is `/usr/lib64/pkcs11/libsofthsm2.so`. The module-name describes a file that may have a prefix, in this case `lib`, and a suffix, which in this case is `.so`.
