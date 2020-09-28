@@ -86,6 +86,7 @@ We append the following to the Pkcs11 URI:
   #> cat <<_EOF_ > ~/imagekey.yaml
 pkcs11:
   uri: ${IMAGEKEY}?module-name=softhsm2&pin-value=my-pin
+module:
   env:
     SOFTHSM2_CONF: ${HOME}/.config/softhsm2/softhsm2.conf
 _EOF_
