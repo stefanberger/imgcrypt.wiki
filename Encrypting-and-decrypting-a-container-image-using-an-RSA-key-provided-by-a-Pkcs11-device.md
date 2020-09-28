@@ -146,7 +146,7 @@ Decrypting bash.enc:latest to bash.dec:latest
 
 ## Using a PEM formatted key for encryption
 
-If we want another party to encrypt an image for our Pkcs11 RSA key, we would give them the PEM formatted public key. To get the the public key in PEM format we can run the following command:
+If we want another party to encrypt an image for our Pkcs11 RSA key, we would give them the PEM formatted public key. To get the public key in PEM format we can run the following command:
 
 ```
   #> GNUTLS_PIN=my-pin p11tool --login --export-pubkey --outfile imagekey.pem ${IMAGEKEY}
