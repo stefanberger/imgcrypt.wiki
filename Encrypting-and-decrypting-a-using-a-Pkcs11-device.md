@@ -92,19 +92,19 @@ module:
 _EOF_
 ```
 
-## Creating the imagecrypt.conf configuration file
+## Creating the ocicrypt.conf configuration file
 
-We now also create a configuration file for `imgcrypt` to use and find the Pkcs11 modules on the system.
+We now also create a configuration file for `ocicrypt` to use and find the Pkcs11 modules on the system.
 
 ```
-  #> cat <<_EOF_ > ${HOME}/.config/imgcrypt.conf
+  #> cat <<_EOF_ > ${HOME}/.config/ocicrypt.conf
 pkcs11:
   module-directories:
   - /usr/lib64/pkcs11/   # Fedora,RedHat,openSUSE
   - /usr/lib/softhsm/    # Ubuntu,Debian,Alpine
 _EOF_
 
-  #> export IMGCRYPT_CONFIG=${HOME}/.config/imgcrypt.conf
+  #> export OCICRYPT_CONFIG=${HOME}/.config/ocicrypt.conf
 ```
 
 ## Encrypting and decrypting a container image
