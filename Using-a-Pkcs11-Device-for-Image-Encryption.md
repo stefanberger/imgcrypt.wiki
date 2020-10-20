@@ -5,8 +5,8 @@ The following example shows how to encrypt and decrypt a container image using a
 First we install softhsm2 and gnutls and setup softhsm2:
 
 ```
-  #> sudo apt-get install -y softhsm gnutls-bin      # Debian/Ubuntu
-  #> sudo dnf install -y softhsm gnutls-utils        # Fedora/RedHat
+  #> sudo apt-get install -y softhsm gnutls-bin p11-kit     # Debian/Ubuntu
+  #> sudo dnf install -y softhsm gnutls-utils p11-kit       # Fedora/RedHat
 
   #> mkdir -p ~/.config/softhsm2/tokens
 
@@ -28,7 +28,7 @@ The token has been initialized and is reassigned to slot 353319736
 
 Now we use certtool to create the private RSA key pair for encrypting and decrypting the image.
 
-In every step involving pkcs11 URIs one has to use the Pkcs11 URIs shown in the local output. So, do not just copy all the command lines here. All URIs used on the command line have to be surrounded by single quotes (').
+In every step involving Pkcs11 URIs one has to use the Pkcs11 URIs shown in the local output. So, do not just copy all the command lines here. All URIs used on the command line have to be surrounded by single quotes (').
 
 ```
   #> p11tool --list-tokens
@@ -73,11 +73,11 @@ The above output shows the Pkcs11 URI of the public and private key we just gene
 * `id`: This is the ID of the object; either this or `object` need to be given and both are necessary if either one does not uniquely identify the RSA key
 * `object`: This is the name (label) of the RSA key
 
-You may construct the Pkcs11 URI only from these components but you will likely have to PCT-encode the id.
+You may construct the Pkcs11 URI only from these parameters. You will have to PCT-encode the id.
 
 We append the following to the Pkcs11 URI:
 
-* `module-name=softhsm2`: This is the pkcs11 module used by softhsm2. The actual file on Fedora for example is `/usr/lib64/pkcs11/libsofthsm2.so`. The module-name describes a file that may have a prefix, in this case `lib`, and a suffix, which in this case is `.so`.
+* `module-name=softhsm2`: This is the Pkcs11 module used by softhsm2. The actual file on Fedora for example is `/usr/lib64/pkcs11/libsofthsm2.so`. The module-name describes a file that may have a prefix, in this case `lib`, and a suffix, which in this case is `.so`.
 * `pin-value=my-pin`: This is the PIN (password) for using the private key. The PIN may not be necessary for using the public key, but for being able to use the key file for public _and_ private key operations we simply add the pin-value to it.
 
 ```
@@ -107,9 +107,11 @@ _EOF_
   #> export OCICRYPT_CONFIG=${HOME}/.config/ocicrypt.conf
 ```
 
+Note: As an alternative you can also use the built-in configuration by using `export OCICRYPT_CONFIG=internal`.
+
 ## Encrypting and decrypting a container image
 
-Now we can encrypt and then decrypt a container image using. The keyfile `~/imagekey.yaml` serves us as the public and private key.
+Now we can encrypt and then decrypt a container image. The keyfile `~/imagekey.yaml` serves us as the public and private key.
 
 ```
   #> ./bin/ctr-enc images pull --all-platforms docker.io/library/bash:latest
@@ -157,4 +159,3 @@ The other party would then use the following command to encrypt the image they w
 ```
   #> ./bin/ctr-enc images encrypt --recipient pkcs11:~/imagekey.pem docker.io/library/bash:latest bash.enc:latest
 ```
-
