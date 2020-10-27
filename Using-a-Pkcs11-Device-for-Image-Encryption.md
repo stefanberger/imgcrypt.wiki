@@ -102,6 +102,9 @@ pkcs11:
   module-directories:
   - /usr/lib64/pkcs11/   # Fedora,RedHat,openSUSE
   - /usr/lib/softhsm/    # Ubuntu,Debian,Alpine
+  allowed-module-paths:
+  - /usr/lib64/pkcs11/
+  - /usr/lib/softhsm/
 _EOF_
 
   #> export OCICRYPT_CONFIG=${HOME}/.config/ocicrypt.conf
